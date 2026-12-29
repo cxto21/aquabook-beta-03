@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket — Aqua Book</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FBFAF6;color:#06333B}
+button{font:inherit;cursor:pointer} .logo{width:44px;height:44px;flex:none}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0} .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:800;color:#0A5563}
+.muted{color:#52707a;font-size:14px;line-height:1.55} .pill{display:inline-flex;gap:6px;align-items:center;background:#e2f4f1;color:#0A5563;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.btn{background:#0A5563;color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700}.btn:hover{background:#06333B}
+.btn.ghost{background:#fff;color:#0A5563;border:1.5px solid #bfe3de}.btn.aqua{background:#14B8A6;color:#06333B}
+.card{background:#fff;border:1px solid #dcebe8;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(6,51,59,.06)}
+[data-project].active,[data-sheet].active,[data-org].active{outline:2.5px solid #14B8A6;outline-offset:2px}
+input,textarea{width:100%;border:1.5px solid #bfe3de;border-radius:12px;padding:11px 13px;font:inherit;background:#FBFAF6;color:#06333B}
+label{font-size:12px;font-weight:800;letter-spacing:.06em;color:#0A5563;display:block;margin:14px 0 6px}
+code{background:#06333B;color:#7ef0dd;padding:2px 8px;border-radius:7px;font-size:12px}
+.sync-out{background:#eef9f7;border-left:4px solid #14B8A6;border-radius:10px;padding:10px 13px;font-size:14px}
+.proposal{border:1px solid #dcebe8;border-radius:16px;padding:16px;margin-top:12px;background:#fff}
+.proposal h4{margin:6px 0}.p-status{font-weight:800;font-size:13px}.p-status.ok{color:#0a7a68}.p-status.no{color:#b3402e}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#06333B;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)} .hidden{display:none!important}
+.sheet-nav{display:flex;gap:8px;flex-wrap:wrap}.sheet-nav button{border:1.5px solid #bfe3de;background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;color:#0A5563}
+.sheet-nav button.active{background:#0A5563;color:#fff;outline:none}
+.activity{margin:10px 0 0;padding-left:18px;font-size:13px;color:#52707a;line-height:1.7}
+
+body{background:linear-gradient(160deg,#06333B,#0A5563);min-height:100vh;display:grid;place-items:center;padding:26px 12px}
+.phone{width:min(430px,100%);height:min(860px,94vh);background:#FBFAF6;border-radius:42px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 34px 80px rgba(0,0,0,.45);border:8px solid #04262d}
+.p-head{padding:20px 20px 12px;display:flex;gap:12px;align-items:center;background:#fff;border-bottom:1px solid #dcebe8}
+.p-head .logo{width:38px;height:38px}.screen{flex:1;overflow:auto;padding:18px}
+.sheet-card{background:#fff;border-radius:6px 22px 22px 6px;border-left:9px solid #14B8A6;padding:22px;box-shadow:0 12px 30px rgba(6,51,59,.09)}
+.proj{display:flex;justify-content:space-between;width:100%;text-align:left;background:#fff;border:1px solid #dcebe8;border-radius:16px;padding:16px;margin-top:10px}
+nav.bottom{display:grid;grid-template-columns:repeat(4,1fr);background:#06333B;padding:10px 8px 16px}
+nav.bottom button{background:none;border:0;color:#9fc6c0;font-weight:800;font-size:12px;padding:8px 2px;border-radius:14px}
+nav.bottom button span{display:block;font-size:21px;margin-bottom:2px}nav.bottom button.active{background:#0A5563;color:#7ef0dd}
+.badge{background:#14B8A6;color:#06333B;border-radius:99px;padding:0 7px}
+</style></head><body><div class="phone"><header class="p-head"><svg class="logo" viewBox="0 0 64 64" aria-label="Aqua Book logo"><path d="M32 20C26 14 16 12 8 14v34c8-2 18 0 24 6 6-6 16-8 24-6V14c-8-2-18 0-24 6Z" fill="none" stroke="#0A5563" stroke-width="3" stroke-linejoin="round"/><path d="M32 20v34" stroke="#0A5563" stroke-width="3"/><path d="M32 3c4 6 7 9.5 7 13a7 7 0 1 1-14 0c0-3.5 3-7 7-13Z" fill="#14B8A6"/></svg><div><h1 style="font-size:21px">Aqua Book Pocket</h1><p class="muted" style="margin:0;font-size:12px">One sheet. One thumb. Whole book.</p></div><span style="flex:1"></span><span class="pill">● Live</span></header>
+<main class="screen">
+<section data-view="book"><article class="sheet-card"><div class="row spread"><div><p class="eyebrow"><span class="proj-org">Workstation</span> · <span class="sheet-title">Overview</span></p><h2 class="proj-name" style="font-size:34px">Atlas Launch</h2><p class="muted proj-meta">Product · 8 pillars · Updated 12m ago</p></div><span class="pill">● Living book</span></div>
+ <div class="sheet-nav" style="margin:16px 0"><button data-sheet="Overview">Overview</button><button data-sheet="Roadmap">Roadmap</button><button data-sheet="Budget">Budget</button></div>
+ <p class="sheet-body" style="font-size:17px;line-height:1.75"></p>
+ <div class="sync-out"><b>Pitch (synced):</b> <span data-sync="pitch">A living book your team and agents keep in sync.</span><br><b>Owner:</b> <span data-sync="owner">Maya Chen</span></div><p class="muted" style="margin-top:14px">Cover owner: <b data-sync="owner">Maya Chen</b></p></article>
+<h3 style="margin:22px 0 4px">Your books</h3>
+<button class="proj" data-project="atlas"><span><b>Atlas Launch</b><br><small class="muted">Workstation</small></span>›</button>
+<button class="proj" data-project="coral"><span><b>Coral CRM</b><br><small class="muted">Workstation</small></span>›</button>
+<button class="proj" data-project="tide"><span><b>Tide Research</b><br><small class="muted">North Lab</small></span>›</button></section>
+<section data-view="waiting" class="hidden"><div class="card"><div><div class="row spread"><h3>Waiting for you</h3><span class="pill"><span class="waiting-count">2</span>&nbsp;proposals</span></div>
+ <p class="muted">Your agent <b>Droplet</b> drafted these. Nothing changes until you decide.</p>
+ <article class="proposal" data-title="Add launch checklist node"><span class="pill">Agent proposal · Roadmap</span><h4>Add “Launch checklist” node under Roadmap</h4><p class="muted">12 tasks instantiated from your template, owners pre-filled from <code>$project.owner</code>.</p><div class="row"><button class="btn aqua" data-action="approve">Approve</button><button class="btn ghost" data-action="reject">Reject</button><span class="p-status"></span></div></article>
+ <article class="proposal" data-title="Refresh budget forecast"><span class="pill">Agent proposal · Budget</span><h4>Refresh budget forecast with March quotes</h4><p class="muted">Remaining envelope drops to $24,900 if the new design quote is accepted.</p><div class="row"><button class="btn aqua" data-action="approve">Approve</button><button class="btn ghost" data-action="reject">Reject</button><span class="p-status"></span></div></article>
+ <ul class="activity"></ul></div></div></section>
+<section data-view="sync" class="hidden"><div class="card"><div><div class="row spread"><h3>Synced artifacts</h3><code>$ selector</code></div>
+ <p class="muted">Edit once — every sheet, cover and deck that references it updates instantly. Try it:</p>
+ <label>$project.pitch</label><textarea rows="2" data-sync-input="pitch">A living book your team and agents keep in sync.</textarea>
+ <label>$project.owner</label><input data-sync-input="owner" value="Maya Chen">
+ <p class="sync-status muted" style="font-weight:700;color:#0a7a68">↻ All artifacts in sync</p></div>
+<p class="muted">Preview — book cover:</p><div class="sync-out"><b class="proj-name">Atlas Launch</b><br><span data-sync="pitch">A living book your team and agents keep in sync.</span><br><small>by <span data-sync="owner">Maya Chen</span></small></div>
+<p class="muted">Preview — footer:</p><div class="sync-out"><i data-sync="pitch">A living book your team and agents keep in sync.</i> · <span data-sync="owner">Maya Chen</span></div></div></section>
+<section data-view="orgs" class="hidden"><h2 style="font-size:26px">Organizations</h2><p class="muted">Switch waters, keep your place in the book.</p>
+<div class="card" style="margin-top:14px"><h3>🏛 Workstation</h3><p class="muted">Atlas Launch · Coral CRM<br>Pitch: <i data-sync="pitch">A living book your team and agents keep in sync.</i></p><button class="btn" data-project="atlas">Open Atlas</button></div>
+<div class="card" style="margin-top:14px"><h3>🔬 North Lab</h3><p class="muted">Tide Research · owner <b data-sync="owner">Maya Chen</b></p><button class="btn ghost" data-project="tide">Open Tide</button></div></section>
+</main>
+<nav class="bottom"><button class="active" data-view-btn="book"><span>📖</span>Book</button><button data-view-btn="waiting"><span>💧</span>Waiting <span class="badge waiting-count">2</span></button><button data-view-btn="sync"><span>$</span>Sync</button><button data-view-btn="orgs"><span>🏛</span>Orgs</button></nav></div><div id="toast"></div><script>
+const PROJECTS={
+ atlas:{name:"Atlas Launch",org:"Workstation",meta:"Product · 8 pillars · Updated 12m ago",sheets:{Overview:"Atlas is the flagship launch book. Every pillar, decision and artifact lives here — one route, one source of truth, readable by humans and agents alike.",Roadmap:"Q1 Foundations → Q2 Private beta → Q3 Public launch. Next milestone: freeze the synced-artifact schema and ship the proposal inbox.",Budget:"Budget envelope: $48,000. Committed $21,400 · Remaining $26,600. Largest line: design system and agent runtime."}},
+ coral:{name:"Coral CRM",org:"Workstation",meta:"Sales · 6 pillars · Updated 1h ago",sheets:{Overview:"Coral keeps every client relationship as a living chapter: pipeline, notes and follow-ups synced across the whole team.",Roadmap:"Import legacy contacts, launch follow-up agent, then open the client portal in March.",Budget:"Budget envelope: $18,500. Committed $7,900 · Remaining $10,600."}},
+ tide:{name:"Tide Research",org:"North Lab",meta:"Research · 5 pillars · Updated yesterday",sheets:{Overview:"Tide Research tracks coastal data projects as nested sheets, from field notes to published findings.",Roadmap:"Field season opens in April. Publish the methods chapter before recruiting partners.",Budget:"Budget envelope: $32,000. Committed $12,100 · Remaining $19,900."}}
+};
+let cur="atlas",sheet="Overview",waiting=2;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(m){const t=$("#toast");if(!t)return;t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function renderSheet(){const p=PROJECTS[cur];$$(".sheet-title").forEach(e=>e.textContent=sheet);$$(".sheet-body").forEach(e=>e.textContent=p.sheets[sheet]);$$("[data-sheet]").forEach(b=>b.classList.toggle("active",b.dataset.sheet===sheet))}
+function selectProject(id){cur=id;const p=PROJECTS[id];$$("[data-project]").forEach(b=>b.classList.toggle("active",b.dataset.project===id));$$(".proj-name").forEach(e=>e.textContent=p.name);$$(".proj-org").forEach(e=>e.textContent=p.org);$$(".proj-meta").forEach(e=>e.textContent=p.meta);renderSheet();toast("Opened "+p.name+" · "+p.org)}
+$$("[data-project]").forEach(b=>b.addEventListener("click",()=>selectProject(b.dataset.project)));
+$$("[data-sheet]").forEach(b=>b.addEventListener("click",()=>{sheet=b.dataset.sheet;renderSheet()}));
+$$("[data-sync-input]").forEach(inp=>inp.addEventListener("input",()=>{const k=inp.dataset.syncInput;const outs=$$('[data-sync="'+k+'"]');outs.forEach(e=>e.textContent=inp.value);$$('[data-sync-input="'+k+'"]').forEach(o=>{if(o!==inp)o.value=inp.value});$$(".sync-status").forEach(e=>e.textContent="↻ $"+k+" propagated to "+outs.length+" places · just now")}));
+$$("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{const card=btn.closest(".proposal");if(!card||card.dataset.done)return;card.dataset.done="1";const ok=btn.dataset.action==="approve";const st=card.querySelector(".p-status");st.textContent=ok?"✓ Approved — applied to book":"✕ Rejected — agent notified";st.className="p-status "+(ok?"ok":"no");card.querySelectorAll("button").forEach(b=>b.disabled=true);waiting=Math.max(0,waiting-1);$$(".waiting-count").forEach(e=>e.textContent=waiting);const log=$(".activity");if(log){const li=document.createElement("li");li.textContent=(ok?"Approved: ":"Rejected: ")+card.dataset.title;log.prepend(li)}toast(ok?"Proposal approved and applied":"Proposal rejected")}));
+$$("[data-view-btn]").forEach(b=>b.addEventListener("click",()=>{$$("[data-view-btn]").forEach(x=>x.classList.toggle("active",x===b));$$("[data-view]").forEach(v=>v.classList.toggle("hidden",v.dataset.view!==b.dataset.viewBtn))}));
+$$("[data-step]").forEach((b,i,all)=>b.addEventListener("click",()=>{all.forEach((x,j)=>x.classList.toggle("done",j<=i));const bar=$("#coach-bar");if(bar)bar.style.width=((i+1)/all.length*100)+"%";const msg=$("#coach-msg");if(msg)msg.textContent=b.dataset.msg;const pct=$("#coach-pct");if(pct)pct.textContent=Math.round((i+1)/all.length*100)+"% complete"}));
+$$("[data-org]").forEach(b=>b.addEventListener("click",()=>{$$("[data-org]").forEach(x=>x.classList.toggle("active",x===b));$$("[data-project]").forEach(p=>{if(p.dataset.org)p.style.display=(b.dataset.org==="All"||p.dataset.org===b.dataset.org)?"":"none"})}));
+renderSheet();
+</script></body></html>
